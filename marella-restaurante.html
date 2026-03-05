@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marella Restaurante Ecuatoriano – Torrevieja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8d5a3;
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --dark4: #222222;
+      --text: #e8e0d0;
+      --text-muted: #8a7f72;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--dark); color:var(--text); font-family:'Montserrat',sans-serif; font-weight:300; overflow-x:hidden; }
+
+    /* CURSOR */
+    *, *::before, *::after { cursor: none; }
+    #cursor { width:10px; height:10px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+    #cursor-ring { width:36px; height:36px; border:1px solid var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .08s,top .08s,width .3s,height .3s; opacity:.6; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:24px 60px; background:linear-gradient(to bottom,rgba(0,0,0,.9),transparent); transition:background .4s,padding .4s; }
+    nav.scrolled { background:rgba(8,8,8,.97); padding:16px 60px; border-bottom:1px solid rgba(201,169,110,.15); }
+    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; letter-spacing:8px; color:var(--gold); text-decoration:none; text-transform:uppercase; }
+    .nav-links { display:flex; gap:40px; list-style:none; }
+    .nav-links a { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text); text-decoration:none; position:relative; transition:color .3s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width .35s; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-reserve { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--dark); background:var(--gold); padding:10px 22px; text-decoration:none; transition:background .3s; }
+    .nav-reserve:hover { background:var(--gold-light); }
+
+    /* HERO */
+    #hero { height:100vh; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; background: radial-gradient(ellipse at 30% 50%,rgba(201,169,110,.08) 0%,transparent 60%), radial-gradient(ellipse at 70% 50%,rgba(201,169,110,.05) 0%,transparent 60%), linear-gradient(135deg,#0a0a0a 0%,#141008 50%,#0a0a0a 100%); }
+    .hero-pattern { position:absolute; inset:0; opacity:.04; background-image: repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,169,110,.5) 80px,rgba(201,169,110,.5) 81px), repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,169,110,.5) 80px,rgba(201,169,110,.5) 81px); }
+    .hero-content { position:relative; text-align:center; animation:fadeUp 1.4s ease both; }
+    .hero-eyebrow { font-size:11px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:24px; animation:fadeUp 1.4s .2s ease both; }
+    .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(72px,10vw,140px); font-weight:300; line-height:.9; letter-spacing:12px; text-transform:uppercase; color:var(--text); animation:fadeUp 1.4s .3s ease both; }
+    .hero-title span { color:var(--gold); font-style:italic; }
+    .hero-divider { display:flex; align-items:center; gap:20px; justify-content:center; margin:32px 0; animation:fadeUp 1.4s .5s ease both; }
+    .hero-divider::before,.hero-divider::after { content:''; flex:1; max-width:120px; height:1px; background:var(--gold); opacity:.4; }
+    .hero-sub { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--text-muted); margin-bottom:52px; animation:fadeUp 1.4s .6s ease both; }
+    .hero-btns { display:flex; gap:20px; justify-content:center; animation:fadeUp 1.4s .8s ease both; }
+    .btn-primary { font-size:11px; letter-spacing:4px; text-transform:uppercase; padding:16px 40px; background:var(--gold); color:var(--dark); text-decoration:none; transition:all .3s; font-weight:500; }
+    .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-outline { font-size:11px; letter-spacing:4px; text-transform:uppercase; padding:16px 40px; border:1px solid rgba(201,169,110,.4); color:var(--gold); text-decoration:none; transition:all .3s; }
+    .btn-outline:hover { border-color:var(--gold); background:rgba(201,169,110,.05); transform:translateY(-2px); }
+    .hero-scroll { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; animation:fadeUp 1.4s 1.2s ease both; }
+    .hero-scroll span { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--text-muted); }
+    .scroll-line { width:1px; height:60px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollLine 2s infinite; }
+
+    /* ABOUT */
+    #about { padding:140px 60px; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; max-width:1300px; margin:0 auto; }
+    .about-label { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .about-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,68px); font-weight:300; line-height:1.1; margin-bottom:30px; color:var(--text); }
+    .about-title em { color:var(--gold); font-style:italic; }
+    .about-text { font-size:14px; line-height:1.9; color:var(--text-muted); margin-bottom:24px; }
+    .about-stats { display:flex; gap:40px; margin-top:16px; }
+    .stat-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:var(--gold); line-height:1; }
+    .stat-label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-top:6px; }
+    .about-img-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .about-img-placeholder { background:var(--dark3); border:1px solid rgba(201,169,110,.1); aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:2px; color:var(--text-muted); position:relative; overflow:hidden; transition:border-color .3s; flex-direction:column; gap:8px; }
+    .about-img-placeholder:first-child { margin-top:40px; }
+    .about-img-placeholder:hover { border-color:rgba(201,169,110,.4); }
+    .img-icon { font-size:32px; opacity:.4; }
+
+    /* MENU */
+    #menu { padding:120px 60px; background:var(--dark2); border-top:1px solid rgba(201,169,110,.08); border-bottom:1px solid rgba(201,169,110,.08); }
+    .section-header { text-align:center; margin-bottom:80px; }
+    .section-label { font-size:10px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,64px); font-weight:300; color:var(--text); }
+    .section-line { width:60px; height:1px; background:var(--gold); margin:24px auto 0; opacity:.5; }
+    .menu-tabs { display:flex; justify-content:center; margin-bottom:60px; border:1px solid rgba(201,169,110,.2); width:fit-content; margin-left:auto; margin-right:auto; }
+    .menu-tab { font-size:10px; letter-spacing:3px; text-transform:uppercase; padding:14px 32px; background:transparent; border:none; color:var(--text-muted); transition:all .3s; border-right:1px solid rgba(201,169,110,.2); }
+    .menu-tab:last-child { border-right:none; }
+    .menu-tab.active,.menu-tab:hover { color:var(--dark); background:var(--gold); }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1px; background:rgba(201,169,110,.08); max-width:1100px; margin:0 auto; }
+    .menu-item { background:var(--dark2); padding:36px 40px; transition:background .3s; display:flex; justify-content:space-between; align-items:start; gap:20px; }
+    .menu-item:hover { background:var(--dark3); }
+    .menu-item-info { flex:1; }
+    .menu-item-name { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:var(--text); margin-bottom:8px; }
+    .menu-item-desc { font-size:12px; line-height:1.6; color:var(--text-muted); }
+    .menu-item-price { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--gold); white-space:nowrap; }
+    .menu-panel { display:none; }
+    .menu-panel.active { display:block; }
+
+    /* GALLERY */
+    #gallery { padding:120px 60px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:1300px; margin:0 auto; }
+    .gallery-item { background:var(--dark3); border:1px solid rgba(201,169,110,.08); overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; transition:border-color .3s; }
+    .gallery-item:hover { border-color:rgba(201,169,110,.35); }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-item:nth-child(1) { grid-column:span 2; aspect-ratio:16/9; }
+    .gallery-item:nth-child(4) { grid-column:span 2; aspect-ratio:16/9; }
+    .gallery-item:not(:nth-child(1)):not(:nth-child(4)) { aspect-ratio:4/5; }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(201,169,110,.12); opacity:0; transition:opacity .4s; display:flex; align-items:center; justify-content:center; }
+    .gallery-placeholder-text { font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:2px; color:rgba(201,169,110,.3); text-align:center; padding:20px; }
+
+    /* RESERVATIONS */
+    #reservaciones { padding:120px 60px; background:var(--dark2); border-top:1px solid rgba(201,169,110,.08); }
+    .reserve-inner { max-width:700px; margin:0 auto; text-align:center; }
+    .reserve-form { margin-top:60px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .reserve-form .full { grid-column:span 2; }
+    .form-field { display:flex; flex-direction:column; gap:8px; text-align:left; }
+    .form-field label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
+    .form-field input,.form-field select,.form-field textarea { background:var(--dark3); border:1px solid rgba(201,169,110,.2); color:var(--text); padding:14px 18px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:300; outline:none; transition:border-color .3s; width:100%; appearance:none; }
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus { border-color:var(--gold); }
+    .form-field select option { background:var(--dark3); }
+    .form-field textarea { resize:vertical; min-height:100px; }
+    .btn-submit { grid-column:span 2; background:var(--gold); color:var(--dark); border:none; padding:18px; font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; font-weight:500; transition:all .3s; margin-top:8px; }
+    .btn-submit:hover { background:var(--gold-light); transform:translateY(-2px); }
+
+    /* CONTACT */
+    #contacto { padding:120px 60px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:60px; max-width:1300px; margin:0 auto; }
+    .contact-block h3 { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid rgba(201,169,110,.15); }
+    .hours-row { display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); padding:10px 0; border-bottom:1px solid rgba(255,255,255,.04); }
+    .hours-row span:first-child { color:var(--text); font-size:12px; }
+    .hours-season { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin:24px 0 12px; opacity:.7; }
+    .contact-link { display:flex; align-items:center; gap:14px; color:var(--text-muted); text-decoration:none; font-size:14px; margin-bottom:16px; transition:color .3s; }
+    .contact-link:hover { color:var(--gold); }
+    .contact-icon { font-size:16px; color:var(--gold); }
+    .map-placeholder { background:var(--dark3); border:1px solid rgba(201,169,110,.1); height:200px; display:flex; align-items:center; justify-content:center; margin-top:20px; font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--text-muted); letter-spacing:2px; transition:border-color .3s; }
+    .map-placeholder:hover { border-color:rgba(201,169,110,.3); }
+
+    /* FOOTER */
+    footer { background:var(--dark2); border-top:1px solid rgba(201,169,110,.12); padding:60px; text-align:center; }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300; letter-spacing:10px; color:var(--gold); text-transform:uppercase; margin-bottom:16px; }
+    .footer-tagline { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--text-muted); margin-bottom:40px; }
+    .footer-links { display:flex; gap:40px; justify-content:center; list-style:none; margin-bottom:40px; flex-wrap:wrap; }
+    .footer-links a { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); text-decoration:none; transition:color .3s; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-social { display:flex; gap:20px; justify-content:center; margin-bottom:40px; }
+    .social-btn { width:42px; height:42px; border:1px solid rgba(201,169,110,.25); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:14px; text-decoration:none; transition:all .3s; }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold); }
+    .footer-copy { font-size:11px; color:var(--text-muted); letter-spacing:1px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+    .reveal { opacity:0; transform:translateY(40px); transition:opacity .9s ease,transform .9s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* MOBILE */
+    @media(max-width:900px) {
+      nav { padding:20px 24px; }
+      nav.scrolled { padding:14px 24px; }
+      .nav-links { display:none; }
+      #about { grid-template-columns:1fr; gap:60px; padding:80px 24px; }
+      #menu,#gallery,#reservaciones { padding:80px 24px; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+      .gallery-item:nth-child(1),.gallery-item:nth-child(4) { grid-column:span 2; }
+      .reserve-form { grid-template-columns:1fr; }
+      .reserve-form .full,.btn-submit { grid-column:span 1; }
+      #contacto { grid-template-columns:1fr; padding:80px 24px; }
+      footer { padding:40px 24px; }
+      .menu-tabs { flex-wrap:wrap; }
+      .menu-tab { border-right:none; border-bottom:1px solid rgba(201,169,110,.2); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Marella</a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#reservaciones" class="nav-reserve">Reservar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Torrevieja, Alicante</p>
+    <h1 class="hero-title">Mare<span>lla</span></h1>
+    <div class="hero-divider"><span style="color:var(--gold)">✦</span></div>
+    <p class="hero-sub">Cocina Ecuatoriana Auténtica · Torrevieja</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Ver Menú</a>
+      <a href="#reservaciones" class="btn-outline">Reservar Mesa</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="about-label">Nuestra Historia</p>
+    <h2 class="about-title">El alma de <em>Ecuador</em><br>en Torrevieja</h2>
+    <p class="about-text">
+      En Marella traemos los sabores auténticos de Ecuador directamente a tu mesa. Desde el encebollado humeante hasta el seco de pollo de la abuela, cada plato está preparado con recetas tradicionales, ingredientes frescos y todo el cariño de nuestra tierra.
+    </p>
+    <p class="about-text">
+      Un rincón de Ecuador en el corazón de Torrevieja, donde la gastronomía andina y costeña se encuentra con el calor del Mediterráneo. Ven a compartir sabores, historias y buenos momentos.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Recetas auténticas</div>
+      </div>
+      <div>
+        <div class="stat-num">+30</div>
+        <div class="stat-label">Platos típicos</div>
+      </div>
+      <div>
+        <div class="stat-num">★ 5</div>
+        <div class="stat-label">Valoración media</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-img-grid reveal">
+    <div class="about-img-placeholder">
+      <span class="img-icon">🍲</span>Encebollado
+    </div>
+    <div class="about-img-placeholder">
+      <span class="img-icon">🫕</span>Seco de Pollo
+    </div>
+    <div class="about-img-placeholder">
+      <span class="img-icon">🌽</span>Llapingachos
+    </div>
+    <div class="about-img-placeholder">
+      <span class="img-icon">🥤</span>Canelazo
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header reveal">
+    <p class="section-label">Gastronomía Ecuatoriana</p>
+    <h2 class="section-title">Nuestra Carta</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button class="menu-tab active" data-tab="sopas">Sopas</button>
+    <button class="menu-tab" data-tab="principales">Principales</button>
+    <button class="menu-tab" data-tab="entradas">Entradas</button>
+    <button class="menu-tab" data-tab="bebidas">Bebidas</button>
+  </div>
+
+  <!-- SOPAS -->
+  <div class="menu-panel active reveal" id="tab-sopas">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Encebollado de Pescado</div>
+          <div class="menu-item-desc">Caldo de albacore con yuca, cebolla encurtida, cilantro y chifles crujientes. El plato nacional de Ecuador</div>
+        </div>
+        <div class="menu-item-price">10,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Caldo de Gallina</div>
+          <div class="menu-item-desc">Caldo reconfortante de gallina criolla con fideos, papa, zanahoria, achiote y hierbas frescas</div>
+        </div>
+        <div class="menu-item-price">9,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Sopa de Bolas de Verde</div>
+          <div class="menu-item-desc">Caldo con bolas de plátano verde rellenas de carne molida, papa, zanahoria y hierbas</div>
+        </div>
+        <div class="menu-item-price">10,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Locro de Papa</div>
+          <div class="menu-item-desc">Crema espesa de papas con queso fresco, aguacate, maíz tostado y cilantro. Plato andino tradicional</div>
+        </div>
+        <div class="menu-item-price">8,50€</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPALES -->
+  <div class="menu-panel reveal" id="tab-principales">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Seco de Pollo</div>
+          <div class="menu-item-desc">Pollo guisado en salsa de cerveza negra, naranjilla y especias, con arroz, menestra de lentejas y patacones</div>
+        </div>
+        <div class="menu-item-price">13,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Bandeja Ecuatoriana</div>
+          <div class="menu-item-desc">Arroz, menestra, carne asada, churrasco, plátano maduro frito, aguacate y ensalada. El clásico</div>
+        </div>
+        <div class="menu-item-price">15,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Fritada con Llapingachos</div>
+          <div class="menu-item-desc">Cerdo frito al estilo andino con tortillas de papa y queso, mote, choclo, chicharrón y encurtido</div>
+        </div>
+        <div class="menu-item-price">14,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Camarones al Ajillo</div>
+          <div class="menu-item-desc">Camarones saltados con ajo, mantequilla, limón y ají, acompañados de arroz con coco y patacones</div>
+        </div>
+        <div class="menu-item-price">17,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Tilapia a la Plancha</div>
+          <div class="menu-item-desc">Tilapia entera marinada con especias ecuatorianas, arroz, patacones, ensalada y salsa de ají criollo</div>
+        </div>
+        <div class="menu-item-price">15,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Hornado Pastuzo</div>
+          <div class="menu-item-desc">Cerdo horneado lentamente con mote, llapingachos, encurtido de cebolla y ají</div>
+        </div>
+        <div class="menu-item-price">14,50€</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="menu-panel reveal" id="tab-entradas">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Ceviche de Camarón</div>
+          <div class="menu-item-desc">Camarones frescos en jugo de limón y naranja agria, cebolla morada, tomate, cilantro y chifles</div>
+        </div>
+        <div class="menu-item-price">12,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Patacones con Hogao</div>
+          <div class="menu-item-desc">Plátano verde frito dos veces, aplastado y crujiente, con salsa de tomate y cebolla larga</div>
+        </div>
+        <div class="menu-item-price">5,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Empanadas de Viento</div>
+          <div class="menu-item-desc">Tres empanadas fritas rellenas de queso fresco, espolvoreadas con azúcar y canela</div>
+        </div>
+        <div class="menu-item-price">6,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Bolon de Verde</div>
+          <div class="menu-item-desc">Bola de plátano verde machacada rellena de queso o chicharrón, dorada al exterior</div>
+        </div>
+        <div class="menu-item-price">7,00€</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="menu-panel reveal" id="tab-bebidas">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Canelazo</div>
+          <div class="menu-item-desc">Bebida caliente de canela, clavo, naranjilla y aguardiente de caña. Tradición serrana ecuatoriana</div>
+        </div>
+        <div class="menu-item-price">6,00€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Jugo de Naranjilla</div>
+          <div class="menu-item-desc">Naranjilla fresca batida con agua, azúcar y hielo. Sabor tropical único de Ecuador</div>
+        </div>
+        <div class="menu-item-price">3,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Chicha Morada</div>
+          <div class="menu-item-desc">Infusión de maíz morado, piña, canela y clavo. Refrescante y sin alcohol</div>
+        </div>
+        <div class="menu-item-price">3,50€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Ron con Naranjilla</div>
+          <div class="menu-item-desc">Ron ecuatoriano, jugo de naranjilla fresca, hielo, azúcar de caña y menta</div>
+        </div>
+        <div class="menu-item-price">8,00€</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <p class="section-label">Momentos</p>
+    <h2 class="section-title">Galería</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Añade tu foto aquí</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Platos</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Ambiente</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Añade tu foto aquí</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Encebollado</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder-text">📸 Terraza</div>
+      <div class="gallery-overlay"><span>✦</span></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:50px;" class="reveal">
+    <p style="font-size:12px; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase;">
+      Síguenos en Instagram · <span style="color:var(--gold);">@marellarestaurante</span>
+    </p>
+  </div>
+</section>
+
+<!-- RESERVACIONES -->
+<section id="reservaciones">
+  <div class="reserve-inner reveal">
+    <div class="section-header">
+      <p class="section-label">Reservas</p>
+      <h2 class="section-title">Reserva tu Mesa</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="font-size:13px; color:var(--text-muted); line-height:1.8; margin-top:30px;">
+      Asegura tu lugar en Marella. Para grupos o eventos especiales, llámanos al <a href="tel:865754306" style="color:var(--gold); text-decoration:none;">865 75 43 06</a>.
+    </p>
+    <div class="reserve-form">
+      <div class="form-field">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre" />
+      </div>
+      <div class="form-field">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="+34 600 000 000" />
+      </div>
+      <div class="form-field">
+        <label>Fecha</label>
+        <input type="date" />
+      </div>
+      <div class="form-field">
+        <label>Hora</label>
+        <input type="time" />
+      </div>
+      <div class="form-field">
+        <label>Número de personas</label>
+        <select>
+          <option>1 persona</option>
+          <option>2 personas</option>
+          <option>3 personas</option>
+          <option>4 personas</option>
+          <option>5-6 personas</option>
+          <option>7-10 personas</option>
+          <option>Grupo +10</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Ocasión</label>
+        <select>
+          <option>Cena informal</option>
+          <option>Cumpleaños</option>
+          <option>Aniversario</option>
+          <option>Reunión de empresa</option>
+          <option>Otra ocasión</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label>Comentarios o alergias</label>
+        <textarea placeholder="Cuéntanos si tienes alguna preferencia o alergia alimentaria..."></textarea>
+      </div>
+      <button class="btn-submit">Confirmar Reserva</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-block reveal">
+    <h3>Horarios</h3>
+    <div class="hours-season">🌧 Invierno</div>
+    <div class="hours-row"><span>Lunes</span><span>Cerrado</span></div>
+    <div class="hours-row"><span>Mar – Vie</span><span>12:00 – 16:00 · 19:00 – 23:00</span></div>
+    <div class="hours-row"><span>Sáb – Dom</span><span>09:00 – 23:00</span></div>
+    <div class="hours-season">☀️ Verano</div>
+    <div class="hours-row"><span>Lun – Dom</span><span>09:00 – 23:30</span></div>
+  </div>
+  <div class="contact-block reveal">
+    <h3>Contacto</h3>
+    <a href="tel:865754306" class="contact-link"><span class="contact-icon">📞</span>865 75 43 06</a>
+    <a href="mailto:info@marellarestaurante.es" class="contact-link"><span class="contact-icon">✉️</span>info@marellarestaurante.es</a>
+    <a href="https://maps.google.com/?q=Calle+Benejuzar+4B+Torrevieja" target="_blank" class="contact-link"><span class="contact-icon">📍</span>Calle Benejúzar, 4B · Torrevieja</a>
+    <div class="map-placeholder">📍 Ver en Google Maps</div>
+  </div>
+  <div class="contact-block reveal">
+    <h3>Encuéntranos</h3>
+    <p style="font-size:13px; color:var(--text-muted); line-height:1.8; margin-bottom:24px;">
+      Estamos en el centro de Torrevieja, cerca del paseo marítimo. Fácil acceso y aparcamiento en los alrededores. ¡Te esperamos con los brazos abiertos!
+    </p>
+    <p style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:16px;">Síguenos</p>
+    <div style="display:flex; gap:12px;">
+      <a href="#" class="social-btn" title="Instagram">𝕀</a>
+      <a href="#" class="social-btn" title="Facebook">𝔽</a>
+      <a href="#" class="social-btn" title="TripAdvisor">✦</a>
+    </div>
+    <div style="margin-top:32px;">
+      <p style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Newsletter</p>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Recibe nuestros menús especiales y eventos.</p>
+      <div style="display:flex;">
+        <input type="email" placeholder="tu@email.com" style="flex:1; background:var(--dark3); border:1px solid rgba(201,169,110,.2); border-right:none; color:var(--text); padding:12px 16px; font-family:'Montserrat',sans-serif; font-size:12px; outline:none;" />
+        <button style="background:var(--gold); border:none; color:var(--dark); padding:12px 18px; font-size:10px; letter-spacing:2px; text-transform:uppercase; font-family:'Montserrat',sans-serif; font-weight:500;">OK</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Marella</div>
+  <p class="footer-tagline">Cocina Ecuatoriana Auténtica · Torrevieja, Alicante</p>
+  <ul class="footer-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#reservaciones">Reservar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="#" class="social-btn">𝕀</a>
+    <a href="#" class="social-btn">𝔽</a>
+    <a href="#" class="social-btn">✦</a>
+  </div>
+  <p class="footer-copy">© 2026 Marella Restaurante · Calle Benejúzar, 4B · Torrevieja · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+  function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter',()=>{ cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='56px'; ring.style.height='56px'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.width='10px'; cursor.style.height='10px'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60); });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Menu tabs
+  document.getElementById('menuTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.menu-tab');
+    if(!btn) return;
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+
+  // Reservation
+  document.querySelector('.btn-submit').addEventListener('click', () => {
+    alert('¡Gracias! Tu reserva ha sido enviada. Te contactaremos para confirmarla. 🇪🇨');
+  });
+</script>
+</body>
+</html>
